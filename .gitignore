@@ -1,0 +1,24 @@
+# 원본 문서 (저작권/용량 이슈로 git 제외)
+data/raw_pdfs/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 환경변수/시크릿
+.env
+
+# 벡터DB
+data/chroma_db/
+*.sqlite3
+
+# 승인 표시 (커밋되면 안 됨)
+.approved
+
+# 활동 로그 (프롬프트/도구 기록)
+logs/
+
+# OS
+.DS_Store
