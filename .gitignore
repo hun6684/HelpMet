@@ -10,6 +10,9 @@ venv/
 # 환경변수/시크릿
 .env
 
+# 청킹 산출물 (PDF에서 재생성 가능)
+data/chunks/
+
 # 벡터DB
 data/chroma_db/
 *.sqlite3
