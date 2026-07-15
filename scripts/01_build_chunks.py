@@ -37,12 +37,15 @@ def main():
             print(f"      ✗ 실패 — {e}", flush=True)
             continue
 
-        stem = pdf.stem
-        (config.CHUNK_DIR / f"{stem}_parent.json").write_text(
+        # 출력 파일명은 안전한 번호(ASCII)로. 한글 NFD 파일명을 파일명에 쓰면
+        # macOS(APFS)에서 이름이 망가지는 문제가 있어서다. 실제 문서명은 JSON 내부
+        # "source" 필드에 보존된다.
+        base = f"{i:03d}"
+        (config.CHUNK_DIR / f"{base}_parent.json").write_text(
             json.dumps({"source": pdf.name, "chunks": parents}, ensure_ascii=False, indent=2),
             encoding="utf-8",
         )
-        (config.CHUNK_DIR / f"{stem}_child.json").write_text(
+        (config.CHUNK_DIR / f"{base}_child.json").write_text(
             json.dumps({"source": pdf.name, "chunks": children}, ensure_ascii=False, indent=2),
             encoding="utf-8",
         )

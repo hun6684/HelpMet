@@ -29,6 +29,12 @@ RERANK_TOP_N = 5       # 리랭커가 최종적으로 남길 child 수
 MIN_CHUNK_LENGTH = 20  # 이보다 짧은 청크는 버림
 MAX_DEPTH = 3          # 목차 계층 최대 깊이 (depth_1/2/3)
 
+# ── 임베딩 실행 파라미터 ──
+# child 청크는 검색용이라 짧다. bge-m3 기본 8192 토큰을 그대로 쓰면
+# MPS(M4)에서 attention 버퍼가 폭발(수십 GiB)하므로 512로 제한한다.
+EMBED_MAX_SEQ_LENGTH = 512
+EMBED_BATCH = 32       # 한 번에 임베딩할 청크 수 (메모리 여유에 맞게)
+
 # ── ChromaDB 컬렉션 이름 (baseline과 겹치지 않게) ──
 COLLECTION_NAME = "helpmet_child_chunks"
 
