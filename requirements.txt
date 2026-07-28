@@ -1,0 +1,13 @@
+# ── 청킹 (1단계) ──
+pdfplumber
+
+# ── 인덱싱·검색 (2~3단계) ──
+chromadb
+sentence-transformers      # 임베딩(bge-m3) + 리랭커(bge-reranker-v2-m3) 로컬 구동
+FlagEmbedding              # bge-m3 / bge-reranker 공식 로더 (선택)
+rank-bm25                  # BM25 키워드 검색
+kiwipiepy                  # 한국어 형태소 토크나이저 (BM25용)
+
+# ── 재작성·답변 (4~5단계) ──
+openai
+python-dotenv              # .env 로드
