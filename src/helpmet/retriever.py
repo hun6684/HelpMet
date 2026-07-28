@@ -115,15 +115,19 @@ class Retriever:
         return [cid for cid, _ in ranked[:top_n]]
 
     # ── 통합 검색 ─────────────────────────────────────────────────
-    def search(self, query: str) -> list[dict]:
-        """질문 → 관련 parent 청크 리스트 (중복 제거, 관련도 순)."""
+    def search(self, query: str, top_n: int = config.RERANK_TOP_N) -> list[dict]:
+        """질문 → 관련 parent 청크 리스트 (중복 제거, 관련도 순).
+
+        top_n: 리랭커가 남길 child 수 (기본 config.RERANK_TOP_N). 평가 시 크게 줘서
+        Recall@k를 측정할 수 있다.
+        """
         bm25_ids = self._bm25_search(query, config.BM25_TOP_K)
         dense_ids = self._dense_search(query, config.DENSE_TOP_K)
 
         fused = rrf_fuse([bm25_ids, dense_ids])
         candidate_ids = [cid for cid, _ in fused[:config.RRF_TOP_K]]
 
-        reranked_child_ids = self._rerank(query, candidate_ids, config.RERANK_TOP_N)
+        reranked_child_ids = self._rerank(query, candidate_ids, top_n)
 
         # small-to-big: child → parent_id → parent (순서 유지, 중복 제거)
         parents = []
